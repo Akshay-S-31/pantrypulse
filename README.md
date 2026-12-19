@@ -118,6 +118,4 @@ Testing exposed a real bug: items created in the same millisecond could appear o
 
 ---
 
-## License
 
-MIT
