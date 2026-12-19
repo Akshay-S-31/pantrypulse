@@ -2,7 +2,7 @@
 
 > Track what is in your pantry, catch food before it expires, and turn what is running low into a shopping list.
 
-[Watch the demo video (45 seconds)](docs/demo.mp4)
+[Watch the demo video (45 seconds)](https://cdn.jsdelivr.net/gh/Akshay-S-31/pantrypulse@main/docs/demo.mp4)
 
 ![Dashboard with counts of expired, expiring and fresh items](docs/screenshots/dashboard.png)
 
@@ -114,8 +114,48 @@ Testing exposed a real bug: items created in the same millisecond could appear o
 
 ---
 
-<!-- AI-SECTION: author fills this in -->
+## AI development experience
 
----
+I built PantryPulse with **Claude Code**, Anthropic's coding agent. It wrote most of the code, tests and documentation. I gave it a written specification and working rules, made the decisions it brought to me, and checked the result.
 
+My main rules were to follow a fixed build order in small commits, to keep the code simple enough for me to explain, and never to say something works without running it.
 
+### Activities
+
+**1. Building the API from the specification**
+- **What I asked for:** models, login, pantry items, validation, dashboard and shopping list, built in that order.
+- **What it produced:** the Express API, with business rules in services and every query limited to the logged-in user.
+- **How it was checked:** requests against a running server at each stage, then automated tests, including one user trying to reach another user's items.
+- **Commits:** `eff5be6`, `32f96af`, `d28ac88`
+
+**2. Getting "use" and "restock" right**
+- **What I asked for:** using an item up adds it to the shopping list, and restocking puts it back in the pantry.
+- **What it produced:** single atomic database updates, so two requests at once cannot overdraw stock or add it twice. It also rounds quantities, because 0.3 − 0.1 − 0.1 − 0.1 is not exactly 0 in floating point.
+- **How it was checked:** tests with parallel requests and decimal amounts.
+- **Commits:** `714bb67`, `7076052`
+
+**3. Tracking down a test that failed only sometimes**
+- **What happened:** one backend test failed in a run where no backend code had changed.
+- **How AI helped:** it repeated the tests until the failure came back, traced it to items created in the same millisecond, and wrote a test that fails every time without the fix.
+- **Commit:** `0a4f228`
+
+**4. Fixing a failed GitHub Actions run**
+- **What I asked for:** I shared a screenshot of my Actions page, where the first run had failed and the second had passed.
+- **How AI helped:** it compared the timings and concluded that the first-time MongoDB download was using up the tests' time limit. It showed that a slow download breaks the old setup and not the new one.
+- **Commit:** `c1f5584`
+
+### What I checked myself
+
+- Ran the app and clicked through it
+- Ran the automated tests
+- Read through how the main files work
+- Pushed the repository and checked the GitHub Actions results
+
+### Where the AI was wrong
+
+- **Sorting:** the bug in activity 3 was in code the AI had written. Its tests passed many times before one run exposed it.
+- **Layout:** its first version of the "Use" box was too wide. The tests could not see that, but a screenshot did (`492c03a`).
+- **Test setup:** its first version depended on a fast download, the most likely cause of the failed run in activity 4.
+- **Documentation:** it first wrote that reloading the page while the API is down shows an error. Trying it showed the login page instead, so the text was corrected.
+
+What I take from this is that passing tests are not proof. Each of these was found by running the real thing.
