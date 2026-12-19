@@ -1,0 +1,43 @@
+.page {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 1.5rem 1rem;
+}
+
+.card {
+  width: min(25rem, 100%);
+  overflow: hidden;
+  border: 2px solid var(--cobalt);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.banner {
+  padding: 1.25rem 1.5rem;
+  background: var(--cobalt);
+  color: #fff;
+}
+
+.brand {
+  font-family: var(--font-label);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.form {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.form h1 {
+  font-size: 1.375rem;
+}
+
+.error {
+  padding: 0.625rem 0.75rem;
+  border-radius: 8px;
+  background: var(--expired-tint);
+  color: var(--expired);
+}
