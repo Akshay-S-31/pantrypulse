@@ -115,6 +115,20 @@ describe('listing', () => {
     expect(res.body.meta).toEqual({ page: 2, limit: 3, total: 4, totalPages: 2 });
   });
 
+  test('items created in the same millisecond are still sorted newest first', async () => {
+    const { owner } = await addItem(agent, { name: 'Older', category: 'snacks' });
+    const newer = await addItem(agent, { name: 'Newer', category: 'snacks' });
+    // timestamps: false stops Mongoose from protecting createdAt against changes.
+    await PantryItem.updateMany(
+      { owner, category: 'snacks' },
+      { createdAt: new Date(newer.createdAt) },
+      { timestamps: false, overwriteImmutable: true }
+    );
+    const res = await agent.get('/api/v1/pantry?sort=-created&category=snacks');
+    expect(new Set(res.body.data.map((item) => item.createdAt)).size).toBe(1);
+    expect(names(res)).toEqual(['Newer', 'Older']);
+  });
+
   test('a used-up item is listed, but does not match a status filter', async () => {
     await addItem(agent, { name: 'Empty jar', quantity: 0, expiryDate: day(1) });
     const all = await agent.get('/api/v1/pantry');

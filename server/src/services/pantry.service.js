@@ -8,11 +8,12 @@ import { addDepletedItem } from './shopping.service.js';
 const notFound = () => new ApiError(404, 'Pantry item not found');
 
 // _id breaks ties, so items with equal values never repeat or go missing between pages.
+// ObjectIds increase over time, so for -created the tie-breaker must descend as well.
 const SORTS = {
   expiry: { expiryDate: 1, _id: 1 },
   '-expiry': { expiryDate: -1, _id: 1 },
   name: { name: 1, _id: 1 },
-  '-created': { createdAt: -1, _id: 1 },
+  '-created': { createdAt: -1, _id: -1 },
 };
 
 // Without this, a search for "a.c" or "(" would be treated as a regular expression.

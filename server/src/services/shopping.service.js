@@ -9,7 +9,7 @@ const notFound = () => new ApiError(404, 'Shopping item not found');
 
 export async function listItems(owner) {
   // Things still to buy first, newest first within each group.
-  return ShoppingItem.find({ owner }).sort({ checked: 1, createdAt: -1 });
+  return ShoppingItem.find({ owner }).sort({ checked: 1, createdAt: -1, _id: -1 });
 }
 
 export async function createItem(owner, data) {
