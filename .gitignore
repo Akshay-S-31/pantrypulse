@@ -1,0 +1,15 @@
+# dependencies
+node_modules/
+
+# build and test output
+dist/
+coverage/
+
+# secrets and local config
+.env
+.env.local
+.claude/settings.local.json
+
+# logs and OS files
+*.log
+.DS_Store
