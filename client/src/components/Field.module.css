@@ -1,0 +1,16 @@
+.field {
+  min-width: 0;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.error {
+  margin-top: 0.25rem;
+  color: var(--expired);
+  font-size: 0.875rem;
+}

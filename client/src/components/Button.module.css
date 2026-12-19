@@ -1,0 +1,49 @@
+.button {
+  min-height: 2.625rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 120ms;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.primary {
+  background: var(--cobalt);
+  color: #fff;
+}
+.primary:hover:not(:disabled) {
+  background: var(--cobalt-dark);
+}
+
+.secondary {
+  background: var(--surface);
+  border-color: var(--cobalt);
+  color: var(--cobalt);
+}
+.secondary:hover:not(:disabled) {
+  background: var(--cobalt-tint);
+}
+
+.danger {
+  background: var(--expired);
+  color: #fff;
+}
+.danger:hover:not(:disabled) {
+  background: #7f1513;
+}
+
+.quiet {
+  background: transparent;
+  color: var(--cobalt);
+  padding-inline: 0.625rem;
+}
+.quiet:hover:not(:disabled) {
+  background: var(--cobalt-tint);
+}

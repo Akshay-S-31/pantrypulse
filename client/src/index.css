@@ -1,0 +1,127 @@
+/* Design tokens and element defaults. Everything else lives in CSS modules. */
+:root {
+  --enamel: #edf1f5;
+  --surface: #ffffff;
+  --ink: #12233f;
+  --muted: #4d5c75;
+  --line: #c5d0dd;
+  --field-line: #75849b;
+  --cobalt: #1d4796;
+  --cobalt-dark: #153571;
+  --cobalt-tint: #e3ebf8;
+
+  --fresh: #17633a;
+  --fresh-tint: #dcf1e4;
+  --soon: #754600;
+  --soon-tint: #fdebc3;
+  --expired: #a11d1a;
+  --expired-tint: #fbe1df;
+  --neutral-tint: #e4e9ef;
+
+  --font-label: Rockwell, 'Rockwell Nova', 'Roboto Slab', 'DejaVu Serif', Georgia, serif;
+  --font-body: 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --radius: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--enamel);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-label);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: 1.875rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+a {
+  color: var(--cobalt);
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+input:not([type='checkbox']),
+select,
+textarea {
+  width: 100%;
+  min-height: 2.625rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--field-line);
+  border-radius: 8px;
+}
+
+[aria-invalid='true'] {
+  border-color: var(--expired) !important;
+}
+
+input[type='checkbox'] {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  flex: none;
+  accent-color: var(--cobalt);
+}
+
+:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+/* Hidden on screen, still read by screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,32 @@
+.region {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  z-index: 10;
+  display: grid;
+  gap: 0.5rem;
+  width: min(26rem, calc(100vw - 2rem));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.toast {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 0 6px 20px rgb(18 35 63 / 25%);
+  overflow-wrap: anywhere;
+  animation: rise 160ms ease-out;
+}
+
+.error {
+  background: var(--expired);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}

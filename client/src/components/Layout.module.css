@@ -1,0 +1,111 @@
+.header {
+  background: var(--cobalt);
+  color: #fff;
+}
+
+.header :focus-visible {
+  outline-color: #fff;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+}
+
+.brand {
+  font-family: var(--font-label);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.nav {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.nav a,
+.account button {
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.nav a:hover,
+.account button:hover {
+  background: var(--cobalt-dark);
+}
+
+.nav a:global(.active) {
+  background: #fff;
+  color: var(--cobalt);
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  margin-left: auto;
+}
+
+.user {
+  max-width: 12rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.main {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 5rem;
+}
+
+.main:focus {
+  outline: none;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 5;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.skip:focus {
+  top: 0.5rem;
+}
+
+@media (max-width: 40rem) {
+  .nav {
+    order: 3;
+    width: 100%;
+    margin-inline: -0.25rem;
+  }
+
+  .nav a {
+    padding-inline: 0.625rem;
+  }
+
+  .user {
+    display: none;
+  }
+
+  .main {
+    padding-top: 1.5rem;
+  }
+}
