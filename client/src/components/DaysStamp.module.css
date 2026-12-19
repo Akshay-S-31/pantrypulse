@@ -37,3 +37,8 @@
   background: var(--expired-tint);
   color: var(--expired);
 }
+
+.used_up {
+  background: var(--neutral-tint);
+  color: var(--muted);
+}

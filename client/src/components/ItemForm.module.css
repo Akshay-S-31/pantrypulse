@@ -1,0 +1,24 @@
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  cursor: pointer;
+}
+
+.formError {
+  margin-bottom: 1rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: 8px;
+  background: var(--expired-tint);
+  color: var(--expired);
+}

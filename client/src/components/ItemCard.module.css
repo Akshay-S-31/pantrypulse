@@ -1,0 +1,62 @@
+.card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.875rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.details {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.details h2 {
+  font-size: 1.125rem;
+}
+
+.quantity {
+  font-weight: 600;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.use {
+  display: flex;
+  gap: 0.375rem;
+  margin-right: 0.5rem;
+}
+
+.use input {
+  width: 5rem;
+}
+
+@media (max-width: 48rem) {
+  .card {
+    flex-wrap: wrap;
+  }
+
+  .details {
+    flex-basis: calc(100% - 6rem);
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .use {
+    margin-right: auto;
+  }
+}
