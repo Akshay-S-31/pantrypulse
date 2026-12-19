@@ -6,6 +6,7 @@ import { AuthProvider } from './context/AuthContext.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import Login from './pages/Login.jsx';
 import NotFound from './pages/NotFound.jsx';
+import Pantry from './pages/Pantry.jsx';
 import Register from './pages/Register.jsx';
 
 export default function App() {
@@ -19,6 +20,7 @@ export default function App() {
             <Route element={<ProtectedRoute />}>
               <Route element={<Layout />}>
                 <Route path="/" element={<Dashboard />} />
+                <Route path="/pantry" element={<Pantry />} />
               </Route>
             </Route>
             <Route path="*" element={<NotFound />} />
