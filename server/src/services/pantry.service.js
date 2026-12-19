@@ -1,9 +1,50 @@
 import { PantryItem } from '../models/PantryItem.js';
 import { ApiError } from '../utils/ApiError.js';
+import { statusRange } from '../utils/expiry.js';
 
 // Every query includes `owner`, so another user's item looks exactly like a missing one.
 
 const notFound = () => new ApiError(404, 'Pantry item not found');
+
+// _id breaks ties, so items with equal values never repeat or go missing between pages.
+const SORTS = {
+  expiry: { expiryDate: 1, _id: 1 },
+  '-expiry': { expiryDate: -1, _id: 1 },
+  name: { name: 1, _id: 1 },
+  '-created': { createdAt: -1, _id: 1 },
+};
+
+// Without this, a search for "a.c" or "(" would be treated as a regular expression.
+const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+function buildFilter(owner, { search, category, location, status }) {
+  const filter = { owner };
+  if (search) filter.name = { $regex: escapeRegex(search), $options: 'i' };
+  if (category) filter.category = category;
+  if (location) filter.location = location;
+  if (status) {
+    filter.expiryDate = statusRange(status);
+    // Nothing is left to expire once an item is used up. The dashboard counts the same way.
+    filter.quantity = { $gt: 0 };
+  }
+  return filter;
+}
+
+export async function listItems(owner, query) {
+  const { sort, page, limit } = query;
+  const filter = buildFilter(owner, query);
+
+  const [items, total] = await Promise.all([
+    PantryItem.find(filter)
+      .collation({ locale: 'en', strength: 2 }) // sort names without regard to case
+      .sort(SORTS[sort])
+      .skip((page - 1) * limit)
+      .limit(limit),
+    PantryItem.countDocuments(filter),
+  ]);
+
+  return { items, meta: { page, limit, total, totalPages: Math.ceil(total / limit) } };
+}
 
 export async function createItem(owner, data) {
   return PantryItem.create({ ...data, owner });

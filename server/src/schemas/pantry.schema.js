@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { CATEGORIES, LOCATIONS, UNITS } from '../models/PantryItem.js';
+import { STATUSES } from '../utils/expiry.js';
 import { atLeastOneField, calendarDate, futureDate, name, quantity } from './common.js';
 
 // No defaults here: the model sets them on create. A default in this schema would also
@@ -21,3 +22,13 @@ export const updateItemSchema = itemFields
   .extend({ expiryDate: calendarDate })
   .partial()
   .refine(...atLeastOneField);
+
+export const listItemsSchema = z.object({
+  search: z.string().trim().max(80).optional(),
+  category: z.enum(CATEGORIES, 'Unknown category').optional(),
+  location: z.enum(LOCATIONS, 'Unknown location').optional(),
+  status: z.enum(STATUSES, 'Unknown status').optional(),
+  sort: z.enum(['expiry', '-expiry', 'name', '-created'], 'Unknown sort').default('expiry'),
+  page: z.coerce.number().int().min(1).default(1),
+  limit: z.coerce.number().int().min(1).max(50).default(10),
+});

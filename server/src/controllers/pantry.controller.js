@@ -1,5 +1,10 @@
 import * as pantryService from '../services/pantry.service.js';
 
+export async function list(req, res) {
+  const { items, meta } = await pantryService.listItems(req.userId, req.query);
+  res.json({ success: true, data: items, meta });
+}
+
 export async function create(req, res) {
   const item = await pantryService.createItem(req.userId, req.body);
   res.status(201).json({ success: true, data: item });

@@ -21,3 +21,15 @@ export function getStatus(expiryDate) {
   if (expiryDate <= daysFromToday(EXPIRING_SOON_DAYS)) return 'expiring_soon';
   return 'fresh';
 }
+
+// The same boundaries as getStatus, written as a MongoDB condition on expiryDate.
+export function statusRange(status) {
+  const today = startOfDay();
+  const soonLimit = daysFromToday(EXPIRING_SOON_DAYS);
+  const ranges = {
+    expired: { $lt: today },
+    expiring_soon: { $gte: today, $lte: soonLimit },
+    fresh: { $gt: soonLimit },
+  };
+  return ranges[status];
+}
