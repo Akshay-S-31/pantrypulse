@@ -1,6 +1,7 @@
 import { PantryItem } from '../models/PantryItem.js';
 import { ApiError } from '../utils/ApiError.js';
 import { statusRange } from '../utils/expiry.js';
+import { addDepletedItem } from './shopping.service.js';
 
 // Every query includes `owner`, so another user's item looks exactly like a missing one.
 
@@ -68,4 +69,26 @@ export async function updateItem(owner, id, changes) {
 export async function deleteItem(owner, id) {
   const item = await PantryItem.findOneAndDelete({ _id: id, owner });
   if (!item) throw notFound();
+}
+
+export async function useItem(owner, id, amount) {
+  // The quantity check and the decrement are one atomic operation, so two requests
+  // at the same time cannot take the quantity below zero.
+  const item = await PantryItem.findOneAndUpdate(
+    { _id: id, owner, quantity: { $gte: amount } },
+    [{ $set: { quantity: { $round: [{ $subtract: ['$quantity', amount] }, 3] } } }],
+    { new: true }
+  );
+
+  if (!item) {
+    // Either the item does not exist (getItem throws 404) or there is not enough left.
+    const { quantity, unit } = await getItem(owner, id);
+    throw new ApiError(400, `Cannot use ${amount} ${unit}: only ${quantity} ${unit} left`);
+  }
+
+  const addToList = item.quantity === 0 && item.autoRestock;
+  // The last amount used is the best guess we have for how much to buy.
+  if (addToList) await addDepletedItem(item, amount);
+
+  return { item, addedToShoppingList: addToList };
 }

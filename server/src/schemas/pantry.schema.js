@@ -1,7 +1,14 @@
 import { z } from 'zod';
 import { CATEGORIES, LOCATIONS, UNITS } from '../models/PantryItem.js';
 import { STATUSES } from '../utils/expiry.js';
-import { atLeastOneField, calendarDate, futureDate, name, quantity } from './common.js';
+import {
+  atLeastOneField,
+  calendarDate,
+  futureDate,
+  name,
+  positiveQuantity,
+  quantity,
+} from './common.js';
 
 // No defaults here: the model sets them on create. A default in this schema would also
 // run on PATCH and silently reset fields the client did not send.
@@ -22,6 +29,8 @@ export const updateItemSchema = itemFields
   .extend({ expiryDate: calendarDate })
   .partial()
   .refine(...atLeastOneField);
+
+export const useItemSchema = z.object({ amount: positiveQuantity });
 
 export const listItemsSchema = z.object({
   search: z.string().trim().max(80).optional(),

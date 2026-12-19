@@ -24,3 +24,12 @@ export async function remove(req, res) {
   await pantryService.deleteItem(req.userId, req.params.id);
   res.json({ success: true, data: null });
 }
+
+export async function use(req, res) {
+  const { item, addedToShoppingList } = await pantryService.useItem(
+    req.userId,
+    req.params.id,
+    req.body.amount
+  );
+  res.json({ success: true, data: item, meta: { addedToShoppingList } });
+}
