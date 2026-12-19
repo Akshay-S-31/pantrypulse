@@ -1,0 +1,28 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: '**/package-lock.json'
+
+      - name: Install
+        run: npm ci && npm ci --prefix server && npm ci --prefix client
+      - name: Lint
+        run: npm run lint
+      - name: Backend tests with coverage
+        run: npm run test:coverage
+      - name: Frontend tests
+        run: npm test --prefix client
+      - name: Frontend build
+        run: npm run build --prefix client
