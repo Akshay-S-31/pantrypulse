@@ -1,0 +1,39 @@
+.stamp {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  flex: none;
+  width: 5rem;
+  min-height: 4.5rem;
+  padding: 0.5rem 0.25rem;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.stamp strong {
+  font-family: var(--font-label);
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+
+.stamp .today {
+  font-size: 1.125rem;
+}
+
+.fresh {
+  background: var(--fresh-tint);
+  color: var(--fresh);
+}
+
+.expiring_soon {
+  background: var(--soon-tint);
+  color: var(--soon);
+}
+
+.expired {
+  background: var(--expired-tint);
+  color: var(--expired);
+}
