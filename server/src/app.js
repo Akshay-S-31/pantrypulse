@@ -6,6 +6,8 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 import { isDBConnected } from './config/db.js';
 import { env } from './config/env.js';
+import { errorHandler } from './middleware/errorHandler.js';
+import { notFound } from './middleware/notFound.js';
 
 const app = express();
 
@@ -23,5 +25,8 @@ app.get('/api/v1/health', (req, res) => {
     db: connected ? 'connected' : 'disconnected',
   });
 });
+
+app.use(notFound);
+app.use(errorHandler);
 
 export default app;
