@@ -19,3 +19,9 @@ export async function remove(req, res) {
   await shoppingService.deleteItem(req.userId, req.params.id);
   res.json({ success: true, data: null });
 }
+
+export async function restock(req, res) {
+  const { expiryDate } = req.body;
+  const data = await shoppingService.restockItem(req.userId, req.params.id, expiryDate);
+  res.json({ success: true, data });
+}
