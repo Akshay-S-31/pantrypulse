@@ -8,10 +8,15 @@ import Login from './pages/Login.jsx';
 import NotFound from './pages/NotFound.jsx';
 import Pantry from './pages/Pantry.jsx';
 import Register from './pages/Register.jsx';
+import ShoppingList from './pages/ShoppingList.jsx';
+
+// Setting these explicitly silences React Router's v7 upgrade warnings. startTransition stays off
+// because the search box is bound to the URL and must update on every key press.
+const routerFlags = { v7_startTransition: false, v7_relativeSplatPath: true };
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter future={routerFlags}>
       <ToastProvider>
         <AuthProvider>
           <Routes>
@@ -21,6 +26,7 @@ export default function App() {
               <Route element={<Layout />}>
                 <Route path="/" element={<Dashboard />} />
                 <Route path="/pantry" element={<Pantry />} />
+                <Route path="/shopping" element={<ShoppingList />} />
               </Route>
             </Route>
             <Route path="*" element={<NotFound />} />
